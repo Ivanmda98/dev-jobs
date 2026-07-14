@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="searchResultsStyles.css" />
+    
+    <title>DevJobs</title>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+        <h1 class="logo">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          DevJobs
+        </h1>
+        <nav class="nav-links">
+          <a href="../../index.html">Inicio</a>
+          <a href="#" class="active">Empleos</a>
+          <a href="#">Empresas</a>
+          <a href="#">Salarios</a>
+        </nav>
+      </div>
+      <div class="user-actions">
+        <a href="#" class="btn-cv">Subir CV</a>
+        <div class="avatar-placeholder">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-user"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+          </svg>
+        </div>
+      </div>
+    </header>
+    <main class="main-content">
+      <section class="hero-section">
+        <header>
+          <h1>Encuentra tu proximo trabajo</h1>
+        </header>
+        <p class="hero-subtitle">
+          Explora miles de oportunidades en el sector tecnologico.
+        </p>
+        <form action="" class="search-form">
+          <div class="search-input-container">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-search"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+            <input
+              type="text"
+              name="findJobInput"
+              id="findJobInput"
+              placeholder="Buscar empleos por titulo, habilidad o empresas"
+            />
+          </div>
+          <div class="search-filters">
+            <select name="tachnology" id="technology-filter">
+              <option value="">Tecnologia</option>
+              <option value="js">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="react">React</option>
+              <option value="nodejs">Node.js</option>
+              <option value="mobile">Mobile</option>
+            </select>
+            <select name="location" id="location-filter">
+              <option value="">Ubicacion</option>
+              <option value="remote">Remoto</option>
+              <option value="cdmx">Ciudad de Mexico</option>
+              <option value="gdl">Guadalajara</option>
+              <option value="monterrey">Monterrey</option>
+              <option value="barca">Barcelona</option>
+              <option value="madrid">Madrid</option>
+            </select>
+            <select name="experience-level" id="experience-level-filter">
+              <option value="">Nivel de Experiencia</option>
+              <option value="jr">Junior</option>
+              <option value="mid">Mid-level</option>
+              <option value="senior">Senior</option>
+              <option value="lead">Lead</option>
+            </select>
+          </div>
+        </form>
+      </section>
+      <section class="results-section">
+        <header>
+          <h2 class="results-section-title">Resultados de busqueda</h2>
+        </header>
+        <div class="jobs-listing">
+          <!-- Aqui se insertaran los aempleos dinamicamente -->
+        </div>
+      </section>
+      <section class="section-pagination">
+        <nav aria-label="Navegación de páginas" class="pagination">
+          <a class="page-btn" aria-label="Anterior">&lt;</button>
+          <a class="page-btn active">1</a>
+          <a class="page-btn">2</a>
+          <a class="page-btn">3</a>
+          <a class="page-btn">4</a>
+          <a class="page-btn">5</a>
+          <a class="page-btn" aria-label="Siguiente">&gt;</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      <small>&copy; 2025 DevJobs. Todos los derechos reservados.</small>
+    </footer>
+    <script src="./searchResults.js"></script>
+  </body>
+</html>
+

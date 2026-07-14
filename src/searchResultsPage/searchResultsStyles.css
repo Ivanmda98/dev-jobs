@@ -1,0 +1,333 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background-body: #06182a;
+  --text-primary: #ffffff;
+  --text-secondary: #09f;
+  --text-muted: #94a3b8;
+  --background: rgba(0, 153, 255, 0.843);
+  --background-secondary: rgba(18, 142, 243, 0.258);
+  --card-bg: #1e293b;
+  --border-input: #94a3b83d;
+  --background-btn-apply: #4ca450;
+}
+
+body {
+  background-color: var(--background-body);
+  color: var(--text-primary);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+
+header.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* 2. ESPACIADO SEGURO: Mantiene aire interno y un ancho controlado */
+  padding: 1.5rem clamp(1rem, 5vw, 4rem);
+  gap: 1.5rem; /* Separación vertical y horizontal cuando se rompa en filas */
+  border-bottom: 1px solid #ffffff28;
+  div {
+    &.header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      & > h1.logo {
+        font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        & > svg {
+          width: 2rem;
+          height: 2rem;
+          color: var(--text-secondary);
+        }
+      }
+
+      & > nav.nav-links {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        /* 3. CENTRADO EN MÓVIL: En celulares se acomodará al centro, 
+       y en pantallas grandes se adaptará al espacio restante */
+        justify-content: center;
+        flex-wrap: wrap;
+        a {
+          text-decoration: none;
+          color: var(--text-primary);
+          padding: 0.5rem clamp(0.5rem, 1.5vw, 1rem); /* Margen horizontal fluido */
+          font-size: clamp(0.9rem, 0.85rem + 0.2vw, 1rem); /* Letra adaptable */
+          font-weight: 500;
+          transition: color ease-in-out 0.4s;
+          &:hover {
+            color: var(--text-secondary);
+          }
+        }
+      }
+    }
+
+    &.user-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      /* 4. EMPUJE RESPONSIVO: En móviles se centra, en computadoras 
+       se mantiene alineado a la extrema derecha */
+      flex-wrap: wrap;
+      a.btn-cv {
+        text-decoration: none;
+        color: var(--text-primary);
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem); /* Botones fluidos */
+        white-space: nowrap; /* Evita que el texto de un botón se rompa en dos líneas */
+        font-weight: 700;
+        transition: background ease-in-out 0.4s;
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.175);
+          cursor: pointer;
+        }
+        &:first-child {
+          color: var(--text-secondary);
+          background-color: rgba(18, 142, 243, 0.1);
+          transition: background color ease-in-out 0.4s;
+          &:hover {
+            background-color: var(--background-secondary);
+            cursor: pointer;
+          }
+        }
+      }
+      & > div.avatar-placeholder {
+        width: 3rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 100%;
+        background-color: var(--background-secondary);
+
+        & > svg {
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+}
+
+main.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
+  & section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: clamp(300px, 85vw, 1500px);
+    &.hero-section {
+      & > header > h1 {
+        font-size: clamp(
+          2rem,
+          1rem + 3.5vw,
+          3.8rem
+        ); /* Un poco más grande para impacto */
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+
+      & > p.hero-subtitle {
+        /*tamaño del subtítulo para que sea legible en móviles */
+        font-size: clamp(1rem, 0.9rem + 0.3vw, 1.15rem);
+        text-align: center;
+        color: var(--text-muted);
+      }
+      & form.search-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-top: 1.5rem;
+        & div.search-input-container {
+          background-color: var(--card-bg);
+          padding: 0.5rem;
+          border-radius: 0.5rem;
+          border: solid 1px;
+          border-color: var(--border-input);
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 1rem;
+          & > input#findJobInput {
+            background: transparent;
+            border: transparent;
+            flex: 1;
+            min-width: 0;
+            color: var(--text-primary);
+            &:focus {
+              outline: none;
+            }
+          }
+        }
+
+        & div.search-filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          & > select {
+            background-color: var(--card-bg);
+            border: 0;
+            border-radius: 0.5rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-primary);
+            appearance: none;
+            background-image: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-select%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M3%205a2%202%200%200%201%202%20-2h14a2%202%200%200%201%202%202v14a2%202%200%200%201%20-2%202h-14a2%202%200%200%201%20-2%20-2v-14%22%20/%3E%3Cpath%20d=%22M9%2011l3%203l3%20-3%22%20/%3E%3C/svg%3E);
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            font-size: 0.875rem;
+            padding-right: 2.5rem;
+            transition: background ease-in-out 0.4s;
+            &:focus {
+              outline: 2px solid var(--text-secondary);
+              outline-offset: 2px;
+            }
+            &:hover {
+              background-color: var(--background-secondary);
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+    &.results-section {
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: self-start;
+      justify-content: center;
+      gap: 1rem;
+      & > header > h2.results-section-title {
+        font-size: clamp(1.5rem, 1rem + 1.5vw, 2.3rem);
+      }
+      & > div.jobs-listing {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        border-radius: 0.5rem;
+        border: 2px solid var(--border-input);
+        & > article.job-card {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: self-start;
+          gap: 2rem;
+          border-bottom: 2px solid var(--border-input);
+          padding: 1.5rem;
+          & > div.job-info {
+            flex-grow: 1;
+            flex-shrink: 1;
+            flex-basis: 300px;
+            min-width: 0;
+            & > h3.job-title {
+              font-size: clamp(1rem, 1rem + 0.2vw, 1.3rem);
+              min-height: 2rem;
+              display: flex;
+              align-items: center;
+            }
+            & > small.jobh-meta {
+              color: var(--text-muted);
+              font-size: clamp(0.8rem, 0.7rem + 0.3vw, 1rem);
+              display: flex;
+              min-height: 1.5rem;
+              align-items: center;
+            }
+            & > p.job-description {
+              width: 100%;
+              margin: 0.5rem 0;
+              display: flex;
+              align-items: center;
+              font-size: clamp(0.9rem, 0.6rem + 0.4vw, 1.5rem);
+
+              @media (max-width: 768px) {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2; /* Trunca el texto estrictamente a 2 líneas */
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+            }
+          }
+          & > button {
+            padding: 0.8rem 1.2rem;
+            background-color: var(--text-secondary);
+            border: transparent;
+            color: var(--text-primary);
+            border-radius: 0.4rem;
+            transition: background ease-in-out 0.4s;
+            &:hover {
+              background-color: var(--background);
+              cursor: pointer;
+            }
+            &.applied {
+              background-color: var(--background-btn-apply);
+              pointer-events: none;
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+          }
+          &:last-child {
+            border-bottom: none;
+          }
+          &.is_hidden {
+            display: none;
+          }
+        }
+      }
+    }
+    &.section-pagination {
+      padding: 1rem 0;
+      & > nav.pagination {
+        width: 100%;
+        min-height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.5rem, 0.2rem + 1.5vw, 1.5rem);
+        & > a.page-btn {
+          width: 2rem;
+          height: 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 0.4rem;
+          &.active {
+            background-color: #09f;
+          }
+          &:hover {
+            cursor: pointer;
+            background-color: var(--background-secondary);
+          }
+        }
+      }
+    }
+  }
+}
+
+footer {
+  margin-top: 2rem;
+}
